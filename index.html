@@ -23,7 +23,7 @@
   .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
   .hero{
     background:linear-gradient(135deg,#0d2a5e 0%,#2f6fed 55%,#6b9bf5 85%,#12b5b0 100%);
-    color:#fff; padding:58px 0 44px; position:relative; overflow:hidden;
+    color:#fff; padding:54px 0 42px; position:relative; overflow:hidden;
   }
   .hero::after{
     content:""; position:absolute; right:-80px; top:-80px; width:260px; height:260px;
@@ -31,7 +31,7 @@
   }
   .kicker{font-size:13px; letter-spacing:.12em; opacity:.88; margin:0 0 10px}
   .hero h1{font-size:clamp(30px,5vw,48px); line-height:1.2; margin:0 0 14px}
-  .lead{max-width:820px; margin:0 0 24px; font-size:16px; opacity:.95}
+  .lead{max-width:860px; margin:0 0 22px; font-size:16px; opacity:.95}
   .hero-links{display:flex; gap:12px; flex-wrap:wrap}
   .hero-links a{
     display:inline-block; padding:9px 18px; border-radius:999px;
@@ -39,6 +39,43 @@
     font-size:14px; font-weight:600; backdrop-filter:blur(6px);
   }
   .hero-links a:hover{background:rgba(255,255,255,.26); text-decoration:none}
+
+  .video-hero{
+    background:#fff; border-bottom:1px solid var(--line);
+    padding:22px 0;
+  }
+  .video-banner{
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    background:linear-gradient(135deg,#f3f7ff,#eefbfa);
+    border:1px solid #d6e4ff; border-radius:18px; padding:18px 22px;
+    box-shadow:0 10px 30px rgba(47,111,237,.10);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .video-banner:hover{transform:translateY(-3px); box-shadow:0 16px 36px rgba(47,111,237,.16); text-decoration:none}
+  .play-btn{
+    width:64px; height:64px; border-radius:50%; flex:0 0 auto;
+    background:linear-gradient(135deg,#2f6fed,#12b5b0); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:26px;
+    box-shadow:0 8px 20px rgba(47,111,237,.30); position:relative;
+  }
+  .play-btn::after{
+    content:""; position:absolute; inset:-8px; border-radius:50%;
+    border:2px solid rgba(47,111,237,.25); animation:pulseRing 2s infinite;
+  }
+  @keyframes pulseRing{
+    0%{transform:scale(.9); opacity:.8}
+    70%{transform:scale(1.15); opacity:.2}
+    100%{transform:scale(1.25); opacity:0}
+  }
+  .video-txt{flex:1; min-width:240px}
+  .video-txt .tagline{font-size:12px; color:#2f6fed; font-weight:700; letter-spacing:.08em; margin-bottom:4px}
+  .video-txt h3{margin:0 0 4px; font-size:19px; color:#162033}
+  .video-txt p{margin:0; font-size:13px; color:#475467}
+  .video-go{
+    padding:10px 18px; border-radius:999px; background:#2f6fed; color:#fff !important;
+    font-size:14px; font-weight:700; white-space:nowrap;
+  }
+
   .topnav{
     position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94);
     backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
@@ -72,13 +109,6 @@
   .note{font-size:13px; color:var(--muted); margin:12px 0 0}
   .chart{width:100%; overflow-x:auto; margin-top:14px}
   .chart svg{width:100%; height:auto; min-width:640px; display:block}
-  .toggle{display:flex; gap:6px; align-items:center}
-  .toggle button{
-    border:1px solid var(--line); background:#fff; color:#475467; border-radius:8px;
-    padding:6px 12px; font-size:13px; cursor:pointer; transition:.2s;
-  }
-  .toggle button:hover{border-color:#b9ccff; color:var(--blue)}
-  .toggle button.active{background:var(--blue); color:#fff; border-color:var(--blue)}
   .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:#475467; margin:8px 0 4px}
   .legend i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px}
   .hbar{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; margin:10px 0}
@@ -122,17 +152,6 @@
     background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px;
     font-size:13px; color:var(--muted); margin-top:10px;
   }
-  .video-card{
-    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
-    border:1px solid #dbe6ff; background:linear-gradient(135deg,#f5f8ff,#f0fbfa);
-    border-radius:12px; padding:14px; margin-top:10px;
-  }
-  .video-card .icon{
-    width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#2f6fed,#12b5b0);
-    color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; flex:0 0 auto;
-  }
-  .video-card .txt{flex:1; min-width:220px; font-size:13px; color:#475467}
-  .video-card .txt strong{display:block; color:var(--ink); font-size:15px; margin-bottom:2px}
   .cluster-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
   .cluster{
     border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff;
@@ -142,6 +161,9 @@
   .cluster h4{margin:0 0 6px; font-size:15px}
   .cluster .big{font-size:22px; font-weight:800; color:var(--blue)}
   .cluster small{color:var(--muted); font-size:12px; display:block; margin-top:4px}
+  .sample-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:12px}
+  .sample-box{border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff}
+  .sample-box h4{margin:0 0 10px; font-size:15px}
   footer{
     margin-top:36px; padding:28px 0 40px; color:var(--muted); font-size:13px;
     border-top:1px solid var(--line); background:#fff;
@@ -150,12 +172,15 @@
     .cards{grid-template-columns:repeat(2,1fr)}
     .link-grid{grid-template-columns:1fr}
     .cluster-grid{grid-template-columns:1fr}
+    .sample-grid{grid-template-columns:1fr}
     .hbar{grid-template-columns:110px 1fr}
     .stack-row{grid-template-columns:78px 1fr 50px}
   }
   @media (max-width:560px){
     .cards{grid-template-columns:1fr}
     .hero{padding:44px 0 34px}
+    .video-banner{padding:16px}
+    .play-btn{width:52px;height:52px;font-size:22px}
   }
 </style>
 </head>
@@ -167,30 +192,47 @@
     <h1>理性比价，败给凑单</h1>
     <p class="lead">
       有效样本 N=100，原始提交 122 份，剔除矩阵直线 22 份，有效率 82.0%。
-      本页聚焦问卷微观数据的动态与交互呈现：回收节奏、自评×理性指数、Q10决策心理、
-      下单原因、回归关系、AI使用、聚类与语义主题。宏观权威数据互证见公众号推文正文。
+      本页聚焦问卷微观数据的动态呈现：样本构成、列清单、查价、比价依据、后悔分布、
+      信息需求、自评×理性指数、Q10五维决策心理、聚类与语义主题。
+      宏观权威数据互证见公众号推文正文。
     </p>
     <div class="hero-links">
       <a href="#overview">关键数字</a>
-      <a href="#fig1">动态图表</a>
+      <a href="#fig1">问卷图表</a>
       <a href="#data">数据文件</a>
-      <a href="#macro-context">宏观语境</a>
       <a href="#survey">问卷入口</a>
     </div>
   </div>
 </header>
 
+<section class="video-hero">
+  <div class="wrap">
+    <a class="video-banner" id="macroVideoLink" href="https://tv.cctv.com/2026/04/18/VIDEHTiDhwrZ2VAm8VmYaLIN260418.shtml#1" target="_blank" rel="noopener">
+      <div class="play-btn">▶</div>
+      <div class="video-txt">
+        <div class="tagline">宏观语境 · 点击播放跳转</div>
+        <h3>推进数字中国建设：双十一背后的数字经济底座</h3>
+        <p>央视网《新闻联播》2026年4月18日报道。习近平总书记指出，要持续促进数字技术和实体经济深度融合，加快建设网络强国、数字中国。我国数字经济核心产业增加值占GDP比重已超过10.5%，“人工智能+”行动全方位赋能千行百业。双十一的电商比价与AI购物工具，正是这一进程的微观切面。</p>
+      </div>
+      <div class="video-go">去观看 →</div>
+    </a>
+  </div>
+</section>
+
 <nav class="topnav">
   <div class="wrap">
     <a href="#overview">关键数字</a>
-    <a href="#fig1">图1 时间趋势</a>
-    <a href="#fig2">图2 自评×RI</a>
-    <a href="#fig3">图3 Q10雷达</a>
-    <a href="#fig4">图4 下单原因</a>
-    <a href="#fig5">图5 回归关系</a>
-    <a href="#fig6">图6 AI使用</a>
-    <a href="#fig7">图7 聚类</a>
-    <a href="#fig8">图8 语义主题</a>
+    <a href="#fig1">图1 样本构成</a>
+    <a href="#fig2">图2 列清单</a>
+    <a href="#fig3">图3 查价频率</a>
+    <a href="#fig4">图4 比价依据</a>
+    <a href="#fig5">图5 后悔分布</a>
+    <a href="#fig6">图6 信息需求</a>
+    <a href="#fig7">图7 自评类型</a>
+    <a href="#fig8">图8 自评×RI</a>
+    <a href="#fig9">图9 Q10雷达</a>
+    <a href="#fig10">图10 聚类</a>
+    <a href="#fig11">图11 语义主题</a>
     <a href="#data">数据文件</a>
     <a href="#survey">问卷</a>
   </div>
@@ -200,13 +242,13 @@
 
   <section id="overview" class="section">
     <h2>关键数字</h2>
-    <p class="sub">有效样本 N=100；原始提交 122 份，剔除矩阵直线 22 份，有效率 82.0%。</p>
+    <p class="sub">有效样本 N=100；原始提交 122 份，剔除矩阵直线 22 份，有效率 82.0%。以下指标与公众号图表不重复，侧重问卷独有结构。</p>
     <div class="cards">
       <div class="card"><div class="num">100</div><div class="label">有效样本</div></div>
-      <div class="card"><div class="num">50.0%</div><div class="label">真实需求下单</div></div>
-      <div class="card"><div class="num">52人</div><div class="label">凑单品出现闲置</div></div>
-      <div class="card"><div class="num">57.0%</div><div class="label">经常/偶尔后悔</div></div>
-      <div class="card"><div class="num">50.0%</div><div class="label">用过AI工具</div></div>
+      <div class="card"><div class="num">66%</div><div class="label">混合型买家</div></div>
+      <div class="card"><div class="num">7%</div><div class="label">每次都查历史价</div></div>
+      <div class="card"><div class="num">56%</div><div class="label">最希望真实买家评价</div></div>
+      <div class="card"><div class="num">59人</div><div class="label">规划比价型聚类</div></div>
     </div>
     <p class="note">看板地址：<a href="https://liuyu0824-rdb.github.io/double11-2026/" target="_blank" rel="noopener">https://liuyu0824-rdb.github.io/double11-2026/</a></p>
   </section>
@@ -214,24 +256,85 @@
   <section id="fig1" class="chart-card">
     <div class="chart-head">
       <div>
-        <h2>图1 答卷回收时间趋势</h2>
-        <div class="tag">原始提交 N=122｜首日 52 份占 42.6%，12/22 第二波 21 份</div>
-      </div>
-      <div class="toggle">
-        <button id="playTrend" data-mode="play">播放</button>
-        <button data-mode="daily" class="active">每日</button>
-        <button data-mode="cum">累计</button>
+        <h2>图1 样本构成：年级、性别、生活费</h2>
+        <div class="tag">问卷 Q12/Q13/Q14，N=100｜公众号未使用该图</div>
       </div>
     </div>
-    <div id="trendChart" class="chart"></div>
-    <p class="note">自绘；数据源：源数据“提交答卷时间”字段。点击“播放”可看逐日生长，点击“累计”看回收节奏。</p>
+    <div class="sample-grid" id="sampleChart"></div>
+    <p class="note">自绘；数据源：问卷Q12/Q13/Q14。大二80人、女生79人，样本偏斜，结论外推谨慎。</p>
   </section>
 
   <section id="fig2" class="chart-card">
     <div class="chart-head">
       <div>
-        <h2>图2 自评类型 × 客观理性指数分组</h2>
-        <div class="tag">结构对比｜RI 低于中位=偏冲动；不低于中位=偏理性</div>
+        <h2>图2 双十一前是否列清单/定预算</h2>
+        <div class="tag">问卷 Q1，N=100｜%</div>
+      </div>
+    </div>
+    <div id="q1Chart"></div>
+    <p class="note">自绘；数据源：问卷Q1。一定11.0%，大致有想法48.0%，基本不列23.0%，完全不列18.0%。</p>
+  </section>
+
+  <section id="fig3" class="chart-card">
+    <div class="chart-head">
+      <div>
+        <h2>图3 下单前是否查询前1—3个月价格</h2>
+        <div class="tag">问卷 Q2，N=100｜%</div>
+      </div>
+    </div>
+    <div id="q2Chart"></div>
+    <p class="note">自绘；数据源：问卷Q2。每次都查7.0%，偶尔/基本不查合计67.0%，从不查26.0%。</p>
+  </section>
+
+  <section id="fig4" class="chart-card">
+    <div class="chart-head">
+      <div>
+        <h2>图4 判断“双十一是不是真便宜”的主要依据</h2>
+        <div class="tag">问卷 Q6，N=100｜%</div>
+      </div>
+    </div>
+    <div id="q6Chart"></div>
+    <p class="note">自绘；数据源：问卷Q6。历史价35.0%，跨平台比价31.0%，主播承诺最低价9.0%，其他25.0%。</p>
+  </section>
+
+  <section id="fig5" class="chart-card">
+    <div class="chart-head">
+      <div>
+        <h2>图5 购后账单后悔情况分布</h2>
+        <div class="tag">问卷 Q8，N=100｜%</div>
+      </div>
+    </div>
+    <div id="q8Chart"></div>
+    <p class="note">自绘；数据源：问卷Q8。经常后悔8.0%，偶尔后悔49.0%，很少后悔33.0%，从不后悔10.0%。</p>
+  </section>
+
+  <section id="fig6" class="chart-card">
+    <div class="chart-head">
+      <div>
+        <h2>图6 最希望获得哪类信息帮助判断</h2>
+        <div class="tag">问卷 Q9，N=100｜%</div>
+      </div>
+    </div>
+    <div id="q9Chart"></div>
+    <p class="note">自绘；数据源：问卷Q9。最希望真实买家评价56.0%，其他类型合计44.0%。</p>
+  </section>
+
+  <section id="fig7" class="chart-card">
+    <div class="chart-head">
+      <div>
+        <h2>图7 自评买家类型分布</h2>
+        <div class="tag">问卷 Q11，N=100｜%</div>
+      </div>
+    </div>
+    <div id="q11Chart"></div>
+    <p class="note">自绘；数据源：问卷Q11。冲动型14.0%，混合型66.0%，理性型20.0%。</p>
+  </section>
+
+  <section id="fig8" class="chart-card">
+    <div class="chart-head">
+      <div>
+        <h2>图8 自评类型 × 客观理性指数分组</h2>
+        <div class="tag">结构对比｜RI低于中位=偏冲动；不低于中位=偏理性</div>
       </div>
     </div>
     <div class="legend">
@@ -239,58 +342,25 @@
       <span><i style="background:#2f6fed"></i>RI 不低于中位（偏理性）</span>
     </div>
     <div id="stackChart"></div>
-    <p class="note">自绘；自评“理性型”20人中6人 RI 低于中位，占30.0%，构成“假性理性”；自评“冲动型”14人中8人 RI 不低于中位，占57.1%。</p>
+    <p class="note">自绘；数据源：问卷Q11与RI分组，N=100。理性型20人中6人RI低于中位，占30.0%，构成“假性理性”。</p>
   </section>
 
-  <section id="fig3" class="chart-card">
+  <section id="fig9" class="chart-card">
     <div class="chart-head">
       <div>
-        <h2>图3 Q10 决策心理矩阵均值（5级量表）</h2>
-        <div class="tag">雷达图｜越靠外均值越高</div>
+        <h2>图9 Q10 五维决策心理矩阵（5级量表）</h2>
+        <div class="tag">雷达图｜问卷独有，公众号未使用雷达图</div>
       </div>
     </div>
     <div id="radarChart" class="chart"></div>
-    <p class="note">自绘；数据源：问卷Q10，N=100。囤货周期用完3.49、加购物车冷静3.39、规则复杂放弃计算3.32、限时稀缺加快3.19、先算单价再凑单3.16。</p>
+    <p class="note">自绘；数据源：问卷Q10，N=100。五维均值：囤货周期用完3.49、加购物车冷静3.39、规则复杂放弃3.32、限时稀缺加快3.19、先算单价凑单3.16。整体看是“理性侧与冲动侧并存”，不单独突出某一条。</p>
   </section>
 
-  <section id="fig4" class="chart-card">
+  <section id="fig10" class="chart-card">
     <div class="chart-head">
       <div>
-        <h2>图4 双十一下单的直接原因</h2>
-        <div class="tag">最主要一项｜%</div>
-      </div>
-    </div>
-    <div id="reasonChart"></div>
-    <p class="note">自绘；数据源：问卷Q3，N=100。真实需求50.0%，凑满减20.0%，限时稀缺21.0%，主播带动9.0%。</p>
-  </section>
-
-  <section id="fig5" class="chart-card">
-    <div class="chart-head">
-      <div>
-        <h2>图5 购后后悔的回归系数</h2>
-        <div class="tag">关系图｜OLS，n=100，R²=0.265；因变量为购后后悔</div>
-      </div>
-    </div>
-    <div id="regChart" class="chart"></div>
-    <p class="note">自绘。仅 Q4 凑单频率显著（b=0.497，p&lt;0.001）；Q2查价与Q10-3规则复杂度在控制凑单后不显著。</p>
-  </section>
-
-  <section id="fig6" class="chart-card">
-    <div class="chart-head">
-      <div>
-        <h2>图6 AI工具使用经历分布</h2>
-        <div class="tag">环形图｜认知度高，实际使用未普及</div>
-      </div>
-    </div>
-    <div id="aiChart" class="chart"></div>
-    <p class="note">自绘；数据源：问卷Q7，N=100。经常用15.0%，用过1—2次35.0%，没用过但听说37.0%，完全没听过13.0%。</p>
-  </section>
-
-  <section id="fig7" class="chart-card">
-    <div class="chart-head">
-      <div>
-        <h2>图7 K-Means 聚类（k=3）</h2>
-        <div class="tag">特征=Q1/Q2/Q4/Q8/Q11与Q10五条，标准化后聚类</div>
+        <h2>图10 K-Means 聚类（k=3）</h2>
+        <div class="tag">问卷多题联合聚类｜公众号未使用</div>
       </div>
     </div>
     <div class="cluster-grid">
@@ -313,11 +383,11 @@
     <p class="note">自绘；数据源：报告10.3，KMeans(random_state=42, n_init=10)。高指数组并非最不后悔，中指数组最少凑单、最不后悔。</p>
   </section>
 
-  <section id="fig8" class="chart-card">
+  <section id="fig11" class="chart-card">
     <div class="chart-head">
       <div>
-        <h2>图8 问卷题项与公开报告语料的语义主题命中</h2>
-        <div class="tag">结构对比｜问卷语料 26 次，报告语料 8 次，合计 34 次</div>
+        <h2>图11 问卷题项与公开报告语料的语义主题命中</h2>
+        <div class="tag">结构对比｜问卷语料26次，报告语料8次，合计34次</div>
       </div>
     </div>
     <div class="legend">
@@ -325,7 +395,7 @@
       <span><i style="background:#e0a800"></i>公开报告语料</span>
     </div>
     <div id="semanticChart"></div>
-    <p class="note">自绘；数据源：报告第九章。问卷在比价、凑单、AI三维各命中6次；公开报告语料集中于凑单（5）与AI（3），比价核验为0。</p>
+    <p class="note">自绘；数据源：报告第九章。问卷在比价、凑单、AI三维各命中6次；公开报告语料集中于凑单（5）与AI（3），比价核验为0。该图公众号未使用。</p>
   </section>
 
   <section id="data" class="section">
@@ -345,25 +415,6 @@
         打开 data 文件夹<small>未改名文件可在此直接下载</small>
       </a>
     </div>
-  </section>
-
-  <section id="macro-context" class="section">
-    <h2>宏观语境</h2>
-    <p class="sub">
-      双十一不是孤立的促销活动，而是数字技术与实体经济深度融合、扩大内需的一个微观切面。
-    </p>
-    <details class="embed-box">
-      <summary>展开：数字经济与网络强国建设相关官方视频入口</summary>
-      <div class="video-card">
-        <div class="icon">▶</div>
-        <div class="txt">
-          <strong>习近平新时代中国特色社会主义思想关于数字经济、网络强国、数字中国、扩大内需的重要论述</strong>
-          可参考央视网相关报道：《推进数字中国建设 打造高质量发展新引擎》《我国数字经济实现跨越式发展》。
-          提交前把右侧按钮替换为具体央视网视频页链接即可；本页不下载、不裁剪视频。
-        </div>
-        <a class="btn" href="https://tv.cctv.com/" target="_blank" rel="noopener">前往央视网</a>
-      </div>
-    </details>
   </section>
 
   <section id="survey" class="section">
@@ -398,76 +449,8 @@
 
 <script>
 (function(){
-  var trendData = [
-    {label:'12/9', value:52}, {label:'12/10', value:34}, {label:'12/11', value:5},
-    {label:'12/13', value:1}, {label:'12/14', value:6}, {label:'12/15', value:2},
-    {label:'12/22', value:21}, {label:'12/23', value:1}
-  ];
-  var trendTimer = null;
-
-  function renderTrend(mode, visibleCount){
-    var vals = trendData.map(function(d){ return d.value; });
-    if(mode === 'cum'){
-      var sum = 0;
-      vals = vals.map(function(v){ sum += v; return sum; });
-    }
-    var max = Math.max.apply(null, vals) * 1.15;
-    var W = 780, H = 330, ml = 50, mr = 24, mt = 28, mb = 48;
-    var innerW = W - ml - mr, innerH = H - mt - mb;
-    var step = innerW / trendData.length;
-    var barW = Math.min(46, step * 0.56);
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="答卷回收时间趋势">';
-    for(var i = 0; i <= 4; i++){
-      var gy = mt + innerH * i / 4;
-      var gv = Math.round(max * (1 - i / 4));
-      svg += '<line x1="' + ml + '" y1="' + gy + '" x2="' + (W - mr) + '" y2="' + gy + '" stroke="#e9edf5"/>';
-      svg += '<text x="' + (ml - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11" fill="#98a2b3">' + gv + '</text>';
-    }
-    var points = [];
-    trendData.forEach(function(d, idx){
-      var show = visibleCount === undefined || idx < visibleCount;
-      var v = vals[idx];
-      var h = show ? (v / max * innerH) : 0;
-      var x = ml + step * idx + (step - barW) / 2;
-      var y = mt + innerH - h;
-      var color = mode === 'cum' ? '#2e9e6b' : '#2f6fed';
-      svg += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" fill="' + color + '" opacity="0.88"><title>' + d.label + '：' + v + '份</title></rect>';
-      if(show){
-        svg += '<text x="' + (x + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="12" fill="#344054">' + v + '</text>';
-        points.push((ml + step * idx + step / 2) + ',' + (mt + innerH - v / max * innerH));
-      }
-      svg += '<text x="' + (ml + step * idx + step / 2) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="11" fill="#667085">' + d.label + '</text>';
-    });
-    if(points.length > 1){
-      svg += '<polyline points="' + points.join(' ') + '" fill="none" stroke="#e0a800" stroke-width="2"/>';
-    }
-    svg += '</svg>';
-    document.getElementById('trendChart').innerHTML = svg;
-  }
-
-  function clearTimer(){ if(trendTimer){ clearInterval(trendTimer); trendTimer = null; } }
-
-  document.querySelectorAll('.toggle button').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      clearTimer();
-      var mode = btn.getAttribute('data-mode');
-      document.querySelectorAll('.toggle button').forEach(function(b){ b.classList.remove('active'); });
-      if(mode === 'play'){
-        btn.classList.add('active');
-        var count = 0;
-        renderTrend('daily', 0);
-        trendTimer = setInterval(function(){
-          count++;
-          renderTrend('daily', count);
-          if(count >= trendData.length){ clearTimer(); btn.classList.remove('active'); }
-        }, 420);
-      }else{
-        btn.classList.add('active');
-        renderTrend(mode);
-      }
-    });
-  });
-  renderTrend('daily');
+  var VIDEO_URL = "https://tv.cctv.com/2026/04/18/VIDEHTiDhwrZ2VAm8VmYaLIN260418.shtml#1";
+  document.getElementById('macroVideoLink').setAttribute('href', VIDEO_URL);
 
   function animateWidths(){
     document.querySelectorAll('.hbar-fill').forEach(function(el){
@@ -479,6 +462,78 @@
       requestAnimationFrame(function(){ el.style.width = target + '%'; });
     });
   }
+
+  function renderBars(containerId, data, color){
+    var max = Math.max.apply(null, data.map(function(d){ return d.value; }));
+    var html = '';
+    data.forEach(function(d){
+      var w = d.value / max * 100;
+      html += '<div class="hbar">';
+      html += '<div class="hbar-label">' + d.label + '</div>';
+      html += '<div class="hbar-track"><div class="hbar-fill" data-target="' + w + '" style="background:' + color + '" title="' + d.label + '：' + d.value + '%">' + d.value + '%</div></div>';
+      html += '</div>';
+    });
+    document.getElementById(containerId).innerHTML = html;
+  }
+
+  function renderSample(){
+    function box(title, items, color){
+      var max = Math.max.apply(null, items.map(function(d){ return d.value; }));
+      var rows = '';
+      items.forEach(function(d){
+        var w = d.value / max * 100;
+        rows += '<div class="hbar" style="grid-template-columns:70px 1fr">';
+        rows += '<div class="hbar-label" style="font-size:13px">' + d.label + '</div>';
+        rows += '<div class="hbar-track" style="height:22px"><div class="hbar-fill" data-target="' + w + '" style="background:' + color + ';font-size:11px" title="' + d.label + '：' + d.value + '人">' + d.value + '</div></div>';
+        rows += '</div>';
+      });
+      return '<div class="sample-box"><h4>' + title + '</h4>' + rows + '</div>';
+    }
+    var html = '';
+    html += box('年级', [
+      {label:'大一', value:14}, {label:'大二', value:80},
+      {label:'大三', value:5}, {label:'大四', value:1}
+    ], 'linear-gradient(90deg,#2f6fed,#6b9bf5)');
+    html += box('性别', [
+      {label:'女生', value:79}, {label:'男生', value:21}
+    ], 'linear-gradient(90deg,#12b5b0,#6b9bf5)');
+    html += box('月生活费', [
+      {label:'1500以下', value:25}, {label:'1500-1999', value:50},
+      {label:'2000-2499', value:18}, {label:'2500-2999', value:5},
+      {label:'3000+', value:2}
+    ], 'linear-gradient(90deg,#e0a800,#f4c95d)');
+    document.getElementById('sampleChart').innerHTML = html;
+  }
+  renderSample();
+
+  renderBars('q1Chart', [
+    {label:'一定会列清单', value:11}, {label:'大致有想法', value:48},
+    {label:'基本不列', value:23}, {label:'完全不列', value:18}
+  ], 'linear-gradient(90deg,#2f6fed,#6b9bf5)');
+
+  renderBars('q2Chart', [
+    {label:'每次都查', value:7}, {label:'偶尔/基本不查', value:67},
+    {label:'从不查', value:26}
+  ], 'linear-gradient(90deg,#12b5b0,#6b9bf5)');
+
+  renderBars('q6Chart', [
+    {label:'历史价格', value:35}, {label:'跨平台比价', value:31},
+    {label:'主播最低价', value:9}, {label:'其他', value:25}
+  ], 'linear-gradient(90deg,#2f6fed,#12b5b0)');
+
+  renderBars('q8Chart', [
+    {label:'经常后悔', value:8}, {label:'偶尔后悔', value:49},
+    {label:'很少后悔', value:33}, {label:'从不后悔', value:10}
+  ], 'linear-gradient(90deg,#d9534f,#e0a800)');
+
+  renderBars('q9Chart', [
+    {label:'真实买家评价', value:56}, {label:'其他类型', value:44}
+  ], 'linear-gradient(90deg,#7b61ff,#2f6fed)');
+
+  renderBars('q11Chart', [
+    {label:'冲动型', value:14}, {label:'混合型', value:66},
+    {label:'理性型', value:20}
+  ], 'linear-gradient(90deg,#e0a800,#2f6fed)');
 
   function renderStack(){
     var data = [
@@ -512,7 +567,7 @@
       {label:'限时稀缺加快', value:3.19},
       {label:'先算单价凑单', value:3.16}
     ];
-    var W = 620, H = 430, cx = 310, cy = 215, R = 135;
+    var W = 640, H = 450, cx = 320, cy = 225, R = 140;
     var n = items.length;
     function pt(i, val){
       var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
@@ -546,97 +601,6 @@
     document.getElementById('radarChart').innerHTML = svg;
   }
   renderRadar();
-
-  function renderBars(containerId, data, color){
-    var max = Math.max.apply(null, data.map(function(d){ return d.value; }));
-    var html = '';
-    data.forEach(function(d){
-      var w = d.value / max * 100;
-      html += '<div class="hbar">';
-      html += '<div class="hbar-label">' + d.label + '</div>';
-      html += '<div class="hbar-track"><div class="hbar-fill" data-target="' + w + '" style="background:' + color + '" title="' + d.label + '：' + d.value + '%">' + d.value + '%</div></div>';
-      html += '</div>';
-    });
-    document.getElementById(containerId).innerHTML = html;
-  }
-  renderBars('reasonChart', [
-    {label:'真实需求', value:50}, {label:'凑满减', value:20},
-    {label:'限时稀缺', value:21}, {label:'主播带动', value:9}
-  ], 'linear-gradient(90deg,#2f6fed,#6b9bf5)');
-
-  function renderRegression(){
-    var data = [
-      {name:'Q2 查价频率', b:0.045, p:'p=0.628'},
-      {name:'Q4 凑单频率', b:0.497, p:'p<0.001'},
-      {name:'Q10-3 规则复杂放弃', b:-0.030, p:'p=0.734'}
-    ];
-    var W = 920, H = 280, ml = 260, mr = 80, mt = 28, mb = 42;
-    var min = -0.3, max = 0.65;
-    var innerW = W - ml - mr;
-    function x(v){ return ml + (v - min) / (max - min) * innerW; }
-    var zero = x(0);
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="购后后悔的回归系数">';
-    [-0.2, 0, 0.2, 0.4, 0.6].forEach(function(t){
-      var tx = x(t);
-      svg += '<line x1="' + tx + '" y1="' + mt + '" x2="' + tx + '" y2="' + (H - mb) + '" stroke="' + (t === 0 ? '#98a2b3' : '#e9edf5') + '" stroke-width="' + (t === 0 ? 1.5 : 1) + '"/>';
-      svg += '<text x="' + tx + '" y="' + (H - 18) + '" text-anchor="middle" font-size="11" fill="#98a2b3">' + t + '</text>';
-    });
-    data.forEach(function(d, i){
-      var y = mt + i * 62;
-      var x1 = zero, x2 = x(d.b);
-      var rx = Math.min(x1, x2), rw = Math.max(Math.abs(x2 - x1), 5);
-      var fill = d.b >= 0 ? '#2e9e6b' : '#d9534f';
-      var pulse = (d.p.indexOf('0.001') !== -1) ? ' class="pulse"' : '';
-      svg += '<text x="' + (ml - 16) + '" y="' + (y + 20) + '" text-anchor="end" font-size="13" fill="#344054">' + d.name + '</text>';
-      svg += '<rect' + pulse + ' x="' + rx + '" y="' + (y + 6) + '" width="' + rw + '" height="22" rx="5" fill="' + fill + '" opacity="0.92"><title>' + d.name + '：b=' + d.b + '，' + d.p + '</title></rect>';
-      var label = d.b.toFixed(3) + '（' + d.p + '）';
-      if(d.b >= 0){
-        svg += '<text x="' + (x2 + 10) + '" y="' + (y + 22) + '" text-anchor="start" font-size="12" fill="#344054">' + label + '</text>';
-      }else{
-        svg += '<text x="' + (x2 - 10) + '" y="' + (y + 22) + '" text-anchor="end" font-size="12" fill="#344054">' + label + '</text>';
-      }
-    });
-    svg += '<style>.pulse{animation:pulse 1.6s ease-in-out infinite;transform-origin:center;}@keyframes pulse{0%,100%{opacity:.92}50%{opacity:.55}}</style>';
-    svg += '</svg>';
-    document.getElementById('regChart').innerHTML = svg;
-  }
-  renderRegression();
-
-  function renderAI(){
-    var data = [
-      {label:'经常用', value:15, color:'#2f6fed'},
-      {label:'用过1—2次', value:35, color:'#12b5b0'},
-      {label:'没用过但听说', value:37, color:'#e0a800'},
-      {label:'完全没听过', value:13, color:'#98a2b3'}
-    ];
-    var total = 100, R = 90, r = 58, cx = 140, cy = 140;
-    var start = -Math.PI / 2;
-    var svg = '<svg viewBox="0 0 760 300" role="img" aria-label="AI工具使用经历">';
-    data.forEach(function(d){
-      var ang = d.value / total * Math.PI * 2;
-      var end = start + ang;
-      var x1 = cx + R * Math.cos(start), y1 = cy + R * Math.sin(start);
-      var x2 = cx + R * Math.cos(end), y2 = cy + R * Math.sin(end);
-      var x3 = cx + r * Math.cos(end), y3 = cy + r * Math.sin(end);
-      var x4 = cx + r * Math.cos(start), y4 = cy + r * Math.sin(start);
-      var large = ang > Math.PI ? 1 : 0;
-      var path = 'M' + x1 + ',' + y1 + ' A' + R + ',' + R + ' 0 ' + large + ' 1 ' + x2 + ',' + y2 +
-                 ' L' + x3 + ',' + y3 + ' A' + r + ',' + r + ' 0 ' + large + ' 0 ' + x4 + ',' + y4 + ' Z';
-      svg += '<path d="' + path + '" fill="' + d.color + '" opacity="0.92"><title>' + d.label + '：' + d.value + '%</title></path>';
-      start = end;
-    });
-    svg += '<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" font-size="26" font-weight="800" fill="#162033">50%</text>';
-    svg += '<text x="' + cx + '" y="' + (cy + 18) + '" text-anchor="middle" font-size="12" fill="#667085">实际用过</text>';
-    var ly = 62;
-    data.forEach(function(d){
-      svg += '<rect x="330" y="' + ly + '" width="14" height="14" rx="3" fill="' + d.color + '"/>';
-      svg += '<text x="354" y="' + (ly + 12) + '" font-size="14" fill="#344054">' + d.label + '：' + d.value + '%</text>';
-      ly += 42;
-    });
-    svg += '</svg>';
-    document.getElementById('aiChart').innerHTML = svg;
-  }
-  renderAI();
 
   function renderSemantic(){
     var data = [
